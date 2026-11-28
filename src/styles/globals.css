@@ -1,0 +1,88 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --retro-paper: #f7f5f0;
+  --retro-ink: #111111;
+  --retro-red: #e11d2e;
+  --retro-surface: #ffffff;
+}
+
+body {
+  font-family: 'Space Mono', 'Courier New', monospace;
+  -webkit-font-smoothing: antialiased;
+  background-color: var(--retro-paper);
+  background-image: radial-gradient(#111111 1px, transparent 1px);
+  background-size: 20px 20px;
+  color: var(--retro-ink);
+  overflow: hidden;
+}
+
+#root {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+canvas {
+  display: block;
+  cursor: crosshair;
+}
+
+/* Tactile Retro Print Borders & Hard Offset Shadows */
+.retro-box {
+  background-color: var(--retro-surface);
+  border: 2px solid var(--retro-ink);
+  box-shadow: 4px 4px 0px var(--retro-ink);
+}
+
+.retro-btn {
+  background-color: var(--retro-surface);
+  color: var(--retro-ink);
+  border: 2px solid var(--retro-ink);
+  box-shadow: 2px 2px 0px var(--retro-ink);
+  font-family: 'Space Mono', monospace;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.1s ease;
+}
+
+.retro-btn:hover:not(:disabled) {
+  background-color: #ebe7de;
+}
+
+.retro-btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 0px 0px 0px var(--retro-ink);
+}
+
+.retro-btn-active {
+  background-color: var(--retro-red) !important;
+  color: #ffffff !important;
+  border: 2px solid var(--retro-ink);
+  box-shadow: 2px 2px 0px var(--retro-ink);
+}
+
+/* Retro Range Slider */
+input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  background: var(--retro-ink);
+  border-radius: 0;
+  outline: none;
+}
+
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 18px;
+  background: var(--retro-red);
+  border: 2px solid var(--retro-ink);
+  cursor: pointer;
+}
